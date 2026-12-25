@@ -58,9 +58,9 @@
   const cow = (id, coat, shade) =>
     `<path d="M-19-14L-20 3M20-14L19 3" stroke="${shade}" stroke-width="4.6"/><path id="${id}Tail" d="M-28-31Q-35-24-33-9L-35-5" stroke="${shade}" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M-25-15L-26 4M14-14L14 4" stroke="${coat}" stroke-width="5"/><path d="M-30-29Q-28-35-18-34Q-2-32 8-35Q13-43 19-36Q27-32 25-20Q22-12 12-12Q-4-9-24-12Q-32-18-30-29Z" fill="${coat}"/><g id="${id}Head"><path d="M14-34L36-41Q40-43 44-40L54-33Q56-29 51-28L40-29L24-15Z" fill="${coat}"/><path d="M50-35.5L54-33Q56-29 51-28L48-28.5Z" fill="${shade}"/><path d="M37-41Q34-50 39-53M41-41Q42-49 47-51" stroke="#f0e2c0" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M37-39L28-41L33-35Z" fill="${shade}"/><circle cx="43.5" cy="-36.5" r="1.3" fill="#1c110c"/></g>`;
   const patch = (d, c) => `<path d="${d}" fill="${c}"/>`;
-  const boat = `<path d="M-6-20V-176" stroke="#3a2418" stroke-width="5"/><path d="M-10-172L-84 0" stroke="#3a2418" stroke-width="1.6"/><g id="sail"><path d="M-10-172Q64-150 66-60Q30-42-10-46Q14-108-10-172Z" fill="#f3e3bd"/>${patch('M-10-172Q26-162 46-132Q22-126 2-132Q0-152-10-172Z', '#e2203a')}${patch('M2-132Q22-126 46-132Q62-106 65-76Q34-70 3-76Q8-104 2-132Z', '#f2a03d')}${patch('M24-129Q36-129 46-132Q62-106 65-76Q48-73 32-73Q34-104 24-129Z', '#0f7a58')}<path d="M-10-46L66-60" stroke="#3a2418" stroke-width="2.4"/></g><path id="oarIn" d="M-92-21L22-5" stroke="#3a2418" stroke-width="4" stroke-linecap="round"/><g transform="scale(-1 1)"><path d="M-150-30Q-112 2-30 4H40Q116 0 160-52Q136 32 44 36H-40Q-124 32-150-30Z" fill="#2a1710"/><path d="M-138-14Q-104 10-30 12H42Q108 8 146-26" stroke="#e2203a" stroke-width="4" fill="none"/><path d="M-92 4Q-88-38-50-38Q-14-38-10 5Z" fill="#a8743a"/><path d="M-74 4Q-72-34-50-38M-28 5Q-30-34-50-38" stroke="#6f4a22" stroke-width="2.5" fill="none"/></g><g id="majhi"><ellipse cx="-113.5" cy="-11" rx="4" ry="2.2" fill="#5b3a27"/><ellipse cx="-104.5" cy="-11" rx="4" ry="2.2" fill="#5b3a27"/><path d="M-117.5-37H-100.5Q-98-25-99-13.5Q-109-10.5-119-13.5Q-120-25-117.5-37Z" fill="#b5323f"/><path d="M-118.8-28Q-109-25.5-99.2-28M-119.2-20Q-109-17.5-98.8-20M-114.5-37Q-116-24-115.5-12.5M-104-37Q-102.5-24-103-12.5" stroke="#f3dcc0" stroke-width=".9" fill="none" opacity=".85"/><path d="M-111-37H-107Q-105-24-107.5-11.5L-111.5-11.6Q-109.5-24-111-37Z" fill="#8c2431"/><path d="M-118-35V-46Q-118-56-109-56T-100-46V-35Z" fill="#fff4dc"/><path d="M-118-36.4H-100" stroke="#8c2431" stroke-width="2.6"/><circle cx="-109" cy="-35.6" r="2.4" fill="#b5323f"/><circle cx="-109" cy="-65" r="8" fill="#5b3a27"/><path d="M-117-66Q-116-75-109-75T-101-66Z" fill="#1c110c"/></g>
+  const boat = `<path d="M-6-20V-176" stroke="#3a2418" stroke-width="5"/><path d="M-10-172L-84 0" stroke="#3a2418" stroke-width="1.6"/><g id="sail"><path d="M-10-172Q64-150 66-60Q30-42-10-46Q14-108-10-172Z" fill="#f3e3bd"/>${patch('M-10-172Q26-162 46-132Q22-126 2-132Q0-152-10-172Z', '#e2203a')}${patch('M2-132Q22-126 46-132Q62-106 65-76Q34-70 3-76Q8-104 2-132Z', '#f2a03d')}${patch('M24-129Q36-129 46-132Q62-106 65-76Q48-73 32-73Q34-104 24-129Z', '#0f7a58')}<path d="M-10-46L66-60" stroke="#3a2418" stroke-width="2.4"/></g><path id="oarIn" d="M-92-21L22-5" stroke="#3a2418" stroke-width="4" stroke-linecap="round"/><g transform="scale(-1 1)"><path d="M-150-30Q-112 2-30 4H40Q116 0 160-52Q136 32 44 36H-40Q-124 32-150-30Z" fill="#2a1710"/><path d="M-138-14Q-104 10-30 12H42Q108 8 146-26" stroke="#e2203a" stroke-width="4" fill="none"/><path d="M-92 4Q-88-38-50-38Q-14-38-10 5Z" fill="#a8743a"/><path d="M-74 4Q-72-34-50-38M-28 5Q-30-34-50-38" stroke="#6f4a22" stroke-width="2.5" fill="none"/></g><g class="crew"><g id="majhi"><ellipse cx="-113.5" cy="-11" rx="4" ry="2.2" fill="#5b3a27"/><ellipse cx="-104.5" cy="-11" rx="4" ry="2.2" fill="#5b3a27"/><path d="M-117.5-37H-100.5Q-98-25-99-13.5Q-109-10.5-119-13.5Q-120-25-117.5-37Z" fill="#b5323f"/><path d="M-118.8-28Q-109-25.5-99.2-28M-119.2-20Q-109-17.5-98.8-20M-114.5-37Q-116-24-115.5-12.5M-104-37Q-102.5-24-103-12.5" stroke="#f3dcc0" stroke-width=".9" fill="none" opacity=".85"/><path d="M-111-37H-107Q-105-24-107.5-11.5L-111.5-11.6Q-109.5-24-111-37Z" fill="#8c2431"/><path d="M-118-35V-46Q-118-56-109-56T-100-46V-35Z" fill="#fff4dc"/><path d="M-118-36.4H-100" stroke="#8c2431" stroke-width="2.6"/><circle cx="-109" cy="-35.6" r="2.4" fill="#b5323f"/><circle cx="-109" cy="-65" r="8" fill="#5b3a27"/><path d="M-117-66Q-116-75-109-75T-101-66Z" fill="#1c110c"/></g>
 <path id="oar" stroke="#3a2418" stroke-width="4" stroke-linecap="round"/><g id="net" fill="none" stroke="#f6ecd2" stroke-linecap="round"><path id="line" stroke-width="1.3"/><path id="mesh" stroke-width="1" opacity=".85"/><path id="rim" stroke-width="2.2" stroke-dasharray=".1 4.2"/><path id="rim2" stroke-width="1"/></g><g id="fish" fill="#dfe9ea"><path d="M-7 0Q0-5 6 0L11-4V4L6 0Q0 5-7 0Z"/><path d="M-7 0Q0-5 6 0L11-4V4L6 0Q0 5-7 0Z"/><path d="M-7 0Q0-5 6 0L11-4V4L6 0Q0 5-7 0Z"/></g>
-<path id="arms" fill="none" stroke="#5b3a27" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>`;
+<path id="arms" fill="none" stroke="#5b3a27" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/></g>`;
   const petals = (n, l, w, spread, c) =>
     [...Array(n)]
       .map(
@@ -132,8 +132,8 @@
       cowX = m ? clamp((W - 389 * u - farX) / far - 133, -44, 16) : 66,
       // On phones the boat keeps above the big flower, so the majhi and his net stay in view. With little water it is a bit smaller.
       water = (T - hz) / k,
-      bs = m ? clamp(0.45 + (water - 210) / 500, 0.45, 0.52) * k : 0.92 * u,
-      boatY = hz + (m ? Math.min(140 * k, T - hz - 71 * k - 54 * bs) : 104 * u),
+      bs = m ? clamp(0.48 + (water - 210) / 500, 0.48, 0.52) * k : 0.92 * u,
+      boatY = hz + (m ? Math.min(140 * k, T - hz - 68 * k - 57 * bs) : 104 * u),
       boatEnd = m ? W * 0.43 : W - 445 * u - 158 * bs;
     const kash = [...Array(m ? 7 : 10)]
       .map((_, i) => {
@@ -171,7 +171,7 @@
   ${at(W - (m ? 250 : 247) * u, bank + 16 * u, u * (m ? 1.12 : 1.06), child + at(12, -53, 1, kite))}
   ${[...Array(7)].map(() => `<circle class="fly" cx="${W - (40 + rnd() * 300) * u}" cy="${bank - (5 + rnd() * 70) * u}" r="${1.8 * u + 0.6}" fill="#ffe58a"/>`).join('')}
   <g id="splash" fill="none" stroke="#cfe6d6" stroke-width="1.4"><ellipse/><ellipse/><ellipse/></g><g id="jumper" opacity="0">${jumper}</g>
-  <g id="nouka">${at(0, boatY, bs, `<ellipse cy="37" rx="150" ry="7" fill="#04231f" opacity=".45"/><g id="rings" fill="none" stroke="#cfe6d6" stroke-width="1.6"><ellipse cx="-212" cy="37"/><ellipse cx="-212" cy="37"/></g><g id="rock">${boat}</g>`)}</g>
+  <g id="nouka">${at(0, boatY, bs, `<ellipse cy="37" rx="150" ry="7" fill="#04231f" opacity=".45"/><g class="crew"><g id="rings" fill="none" stroke="#cfe6d6" stroke-width="1.6"><ellipse cx="-212" cy="37"/><ellipse cx="-212" cy="37"/></g></g><g id="rock">${boat}</g>`)}</g>
   ${m ? '' : at(W * 0.5, T - 34 * u, u * 0.8, pad1(80))}${at(W * (m ? 0.86 : 0.93), T - (m ? 52 : 64) * u, u * (m ? 0.9 : 1), pad1(96))}
   ${at(W * (m ? 0.1 : 0.05), T - 20 * u, u * 1.2, pad1(110))}${at(W * (m ? 0.46 : 0.2), T - (m ? 14 : 22) * u, u, pad1(90))}
   <g class="bobb">${at(W * (m ? 0.26 : 0.125), T - (m ? 26 : 30) * u, u * (m ? 1.05 : 1.3), shapla)}</g><g class="bobb">${at(W * (m ? 0.72 : 0.275), T - (m ? 16 : 16) * u, u * (m ? 0.8 : 0.85), shapla)}</g>
@@ -182,7 +182,9 @@
     $('scene').innerHTML = layers[0];
     $('front').innerHTML = layers[1];
     $('front').setAttribute('viewBox', `0 0 ${W} ${T}`);
-    geo = { W, m, k, u, hz, sx, sy, sr, from: W * (m ? 0.12 : 0.27), to: boatEnd };
+    // On phones the majhi, his oar and his net are a little bigger, growing from where he stands.
+    if (m) $('front').querySelectorAll('.crew').forEach((e) => e.setAttribute('transform', 'translate(-109 -13) scale(1.17) translate(109 13)'));
+    geo = { W, m, k, bs, u, hz, sx, sy, sr, from: W * (m ? 0.12 : 0.27), to: boatEnd };
     gather();
     live(0);
   }
@@ -264,7 +266,8 @@
   const REST = [-97, -38],
     GRIP = [-113, -40];
   const boatman = { act: 'row', t: 0, long: 20, leg: 0, from: 0, at: 0, stroke: 0, left: 0 };
-  const stops = () => (geo.m ? [0.84, 1] : [0.62, 1]);
+  // On phones the first stop leaves room for the whole net on the left.
+  const stops = () => (geo.m ? [clamp((292 * geo.bs - geo.from) / (geo.to - geo.from), 0.84, 0.93), 1] : [0.62, 1]);
   function nextAct(b) {
     const start = (act, long, o) => Object.assign(b, { act, long, t: 0 }, o);
     if (b.act === 'row') return start('settle', 3, { left: b.leg < 1 ? pick([1, 2]) : Infinity, last: '' });
