@@ -161,7 +161,8 @@ input {
   color-scheme: dark;
 }
 input::placeholder {
-  color: #a5bdb2;
+  color: #86a397;
+  opacity: 1;
 }
 .field {
   margin-top: 14px;

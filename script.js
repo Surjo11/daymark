@@ -1044,6 +1044,11 @@
     show(false);
     $('change').focus();
   });
+  // An earlier version saved the example sentence as a real note. It is removed once; a note typed later always stays.
+  if (!store.get('daymark-note-checked')) {
+    if (store.get('daymark-final-note') === 'এখন শুধু বাড়ি ফেরার অপেক্ষা') store.set('daymark-final-note', '');
+    store.set('daymark-note-checked', '1');
+  }
   target = parse(store.get('daymark-final-date'));
   show(false);
   // The first drawing waits a moment for the font, because the scene on phones starts where the words end.
