@@ -987,6 +987,8 @@
     }
     $('hms').hidden = $('din').hidden = $('lead').hidden = home;
     $('big').classList.toggle('done', home);
+    // The example sentence is about waiting, so it goes away on the day of arrival.
+    $('note').hidden = home && !store.get('daymark-final-note');
     const date = target.toLocaleDateString(undefined, {
       weekday: 'long',
       month: 'long',
@@ -1005,7 +1007,9 @@
     $('dateForm').hidden = has && !edit;
     $('cancel').hidden = !has;
     document.querySelector('.go').textContent = has ? 'Save' : 'Start counting';
-    $('homeNote').value = $('note').textContent = store.get('daymark-final-note') || '';
+    // An empty note is saved as empty, and the page shows the example sentence from the box instead.
+    $('homeNote').value = store.get('daymark-final-note') || '';
+    $('note').textContent = $('homeNote').value || $('homeNote').placeholder;
     $('message').textContent = '';
     if (has) {
       $('targetInput').value = iso(target);
