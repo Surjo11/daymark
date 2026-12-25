@@ -131,7 +131,7 @@
       // The cows face each other with clear air between them. On narrow phones they stand further left, away from the white flowers.
       cowX = m ? clamp((W - 389 * u - farX) / far - 133, -44, 16) : 66,
       bs = m ? 0.52 * k : 0.92 * u,
-      boatY = hz + (m ? 150 * k : 104 * u),
+      boatY = hz + (m ? 140 * k : 104 * u),
       boatEnd = m ? W * 0.43 : W - 445 * u - 158 * bs;
     const kash = [...Array(m ? 7 : 10)]
       .map((_, i) => {
@@ -148,6 +148,7 @@
       .join('');
     const birds = '<g opacity="0"><path d="M-13-8Q-6-9 0 0Q6-9 13-8Q5-6 0 3Q-5-6-13-8Z" fill="#0a2b26"/></g>'.repeat(7);
     $('scene').setAttribute('viewBox', `0 0 ${W} ${T}`);
+    // On phones the big flower is on the right and the left one is small, so the majhi and his net stay in view.
     const layers =
       `<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#04302b"/><stop offset=".5" stop-color="#0c5546"/><stop offset=".76" stop-color="#5d8a5c"/><stop offset=".93" stop-color="#eebb6c"/><stop offset="1" stop-color="#ffd493"/></linearGradient><linearGradient id="water" x2="0" y2="1"><stop stop-color="#c39a5c"/><stop offset=".13" stop-color="#4b8a68"/><stop offset=".45" stop-color="#0e5145"/><stop offset="1" stop-color="#04231f"/></linearGradient><radialGradient id="halo"><stop offset=".5" stop-color="#ffb35c" stop-opacity=".6"/><stop offset="1" stop-color="#ffb35c" stop-opacity="0"/></radialGradient><radialGradient id="puff"><stop stop-color="#fff4dc"/><stop offset="1" stop-color="#fff4dc" stop-opacity="0"/></radialGradient><radialGradient id="lamp"><stop stop-color="#ffcf73" stop-opacity=".75"/><stop offset="1" stop-color="#ffcf73" stop-opacity="0"/></radialGradient><linearGradient id="streak"><stop stop-color="#fff4dc" stop-opacity="0"/><stop offset="1" stop-color="#fff4dc"/></linearGradient><linearGradient id="paddy" x2="0" y2="1"><stop stop-color="#5d9a4a"/><stop offset="1" stop-color="#1f6a45"/></linearGradient></defs>
   <rect width="${W}" height="${hz}" fill="url(#sky)"/>${stars}
@@ -171,8 +172,8 @@
   <g id="splash" fill="none" stroke="#cfe6d6" stroke-width="1.4"><ellipse/><ellipse/><ellipse/></g><g id="jumper" opacity="0">${jumper}</g>
   <g id="nouka">${at(0, boatY, bs, `<ellipse cy="37" rx="150" ry="7" fill="#04231f" opacity=".45"/><g id="rings" fill="none" stroke="#cfe6d6" stroke-width="1.6"><ellipse cx="-212" cy="37"/><ellipse cx="-212" cy="37"/></g><g id="rock">${boat}</g>`)}</g>
   ${m ? '' : at(W * 0.5, T - 34 * u, u * 0.8, pad1(80))}${at(W * (m ? 0.86 : 0.93), T - (m ? 52 : 64) * u, u * (m ? 0.9 : 1), pad1(96))}
-  ${at(W * (m ? 0.1 : 0.05), T - 20 * u, u * 1.2, pad1(110))}${at(W * (m ? 0.46 : 0.2), T - (m ? 14 : 22) * u, u, pad1(90))}
-  <g class="bobb">${at(W * (m ? 0.26 : 0.125), T - (m ? 26 : 30) * u, u * (m ? 1.05 : 1.3), shapla)}</g><g class="bobb">${at(W * (m ? 0.72 : 0.275), T - (m ? 16 : 16) * u, u * (m ? 0.8 : 0.85), shapla)}</g>
+  ${at(W * (m ? 0.1 : 0.05), T - (m ? 10 : 20) * u, u * (m ? 0.95 : 1.2), pad1(110))}${at(W * (m ? 0.46 : 0.2), T - (m ? 10 : 22) * u, u * (m ? 0.9 : 1), pad1(90))}
+  <g class="bobb">${at(W * (m ? 0.75 : 0.125), T - (m ? 20 : 30) * u, u * (m ? 1.05 : 1.3), shapla)}</g><g class="bobb">${at(W * (m ? 0.22 : 0.275), T - (m ? 9 : 16) * u, u * (m ? 0.6 : 0.85), shapla)}</g>
   ${at(W * (m ? 0.9 : 0.85), T - (m ? 96 : 92) * u, u * (m ? 0.8 : 0.95), doel, -1)}
   ${arrived ? [...Array(m ? 8 : 14)].map((_, i) => `<path class="fanush" opacity="0" d="M-13-34Q0-44 13-34L9 0H-9Z" fill="${i % 2 ? '#ffb84d' : '#ff7a45'}"/>`).join('') : ''}`.split(
         '@@SPLIT@@',
@@ -262,7 +263,7 @@
   const REST = [-97, -38],
     GRIP = [-113, -40];
   const boatman = { act: 'row', t: 0, long: 20, leg: 0, from: 0, at: 0, stroke: 0, left: 0 };
-  const stops = () => (geo.m ? [0.72, 1] : [0.62, 1]);
+  const stops = () => (geo.m ? [0.84, 1] : [0.62, 1]);
   function nextAct(b) {
     const start = (act, long, o) => Object.assign(b, { act, long, t: 0 }, o);
     if (b.act === 'row') return start('settle', 3, { left: b.leg < 1 ? pick([1, 2]) : Infinity, last: '' });
