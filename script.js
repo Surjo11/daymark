@@ -1005,7 +1005,7 @@
     $('dateForm').hidden = has && !edit;
     $('cancel').hidden = !has;
     document.querySelector('.go').textContent = has ? 'Save' : 'Start counting';
-    $('homeNote').value = $('note').textContent = store.get('daymark-final-note') ?? 'এখন শুধু বাড়ি ফেরার অপেক্ষা';
+    $('homeNote').value = $('note').textContent = store.get('daymark-final-note') || '';
     $('message').textContent = '';
     if (has) {
       $('targetInput').value = iso(target);
