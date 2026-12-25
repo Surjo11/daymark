@@ -658,15 +658,16 @@
     },
   );
 
-  /* Birds, fish and a falling star come and go. */
-  actor(
-    rand(0.5, 2),
-    [9, 30],
+  /* Birds, fish and a falling star come and go. The birds and the plane take turns: the birds wait for the plane to be gone, and always fly lower. */
+  const flock = actor(
+    Infinity,
+    [0, 0],
     (a) => {
       a.dir = pick([1, 1, -1]);
-      a.y = rand(geo.m ? 0.67 : 0.5, geo.m ? 0.72 : 0.7);
+      a.y = rand(0.52, 0.7);
+      a.low = rand(0.3, 0.5);
       a.n = pick([2, 3, 4, 5, 6, 7]);
-      a.rise = rand(-20, 50);
+      a.rise = geo.m ? rand(-14, 14) : rand(-20, 35);
       a.spot = [...Array(7)].map((_, i) => [
         i ? (i % 2 ? 1 : -1) * Math.ceil(i / 2) * rand(24, 34) * -a.dir : 0,
         Math.ceil(i / 2) * rand(11, 17),
@@ -675,14 +676,23 @@
     },
     (a) => {
       set('flock', { opacity: a.on ? 1 : 0 });
-      if (!a.on) return;
-      const { W, m, u, hz } = geo,
+      if (!a.on) {
+        if (a.flew) {
+          a.flew = false;
+          a.next = Infinity;
+          clearTimeout(timer);
+          timer = setTimeout(loop, rand(4000, 14000));
+        }
+        return;
+      }
+      a.flew = true;
+      const { W, m, u, hz, sy, sr } = geo,
         p = a.t / a.long,
         s = a.dir > 0 ? p : 1 - p,
         x0 = m ? -110 * u : W * 0.47;
       set('flock', {
         opacity: clamp(s / 0.09).toFixed(2),
-        transform: `translate(${f1(x0 + (W + 110 * u - x0) * s)} ${f1(hz * a.y - a.rise * u * p + noise(a.t * 0.3, 40) * 9 * u)}) scale(${u})`,
+        transform: `translate(${f1(x0 + (W + 110 * u - x0) * s)} ${f1((m ? sy - sr * a.low : hz * a.y) - a.rise * u * p + noise(a.t * 0.3, 40) * 9 * u)}) scale(${u})`,
       });
       [...el.flock.children].forEach((g, i) => {
         const [x, y] = a.spot[i],
@@ -875,10 +885,12 @@
   /* The plane crosses high above the river at one steady speed, each time at a different height and pace. */
   const flight = () => {
     const { W, m, u, hz, sy, sr } = geo,
+      // On phones the plane stays between the words and the birds.
+      top = m ? Math.max(wordsEnd + 15 * geo.k, sy - sr * 1.36) : 0,
       j = calm ? 0 : rand(-1, 1),
       k = calm ? 0 : rand(-1, 1),
-      a = [m ? -20 : W * (0.46 + 0.07 * j), m ? sy - sr * (0.5 + 0.14 * j) : hz * (0.12 + 0.04 * j)],
-      b = [W + 345 * u, m ? sy - sr * (0.98 + 0.12 * k) : hz * (0.33 + 0.05 * k)];
+      a = [m ? -20 : W * (0.46 + 0.07 * j), m ? top + sr * (0.2 + 0.06 * j) : hz * (0.12 + 0.04 * j)],
+      b = [W + 345 * u, m ? top + sr * (0.06 + 0.06 * k) : hz * (0.33 + 0.05 * k)];
     return { ms: calm ? 0 : rand(48000, 60000), path: (t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t] };
   };
   function frames(f) {
@@ -921,6 +933,12 @@
       run.onfinish = null;
       run.cancel();
     }
+    // A new screen size while the birds are out: the plane waits for its turn.
+    if (flock.on) {
+      $('plane').innerHTML = '';
+      return;
+    }
+    flock.next = Infinity;
     const f = flight(),
       { out, size } = frames(f),
       el = $('plane');
@@ -934,7 +952,7 @@
     run = el.animate(out, { duration: f.ms, easing: 'linear', fill: 'both' });
     frame = setTimeout(() => $('front').classList.add('landed'), f.ms * 0.7);
     run.onfinish = () => {
-      timer = setTimeout(loop, rand(5000, 24000));
+      flock.next = clock + rand(2, 7);
     };
   }
   // Where the words end on phones. The date box does not change it, so the scene stays still while the box is open.
