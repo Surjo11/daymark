@@ -55,8 +55,10 @@ input {
   margin: 0;
 }
 .brand svg {
-  height: 56px;
-  display: block;
+  width: 27px;
+  height: 27px;
+  margin-right: 7px;
+  vertical-align: -5px;
 }
 #sound {
   position: absolute;
@@ -305,9 +307,6 @@ input::placeholder {
   .brand {
     top: 14px;
   }
-  .brand svg {
-    height: 44px;
-  }
   .words {
     padding-top: 88px;
   }
@@ -322,9 +321,6 @@ input::placeholder {
   }
 }
 @media (max-width: 699px) and (max-height: 700px) {
-  .brand svg {
-    height: 40px;
-  }
   .words {
     padding-top: 76px;
   }
@@ -341,9 +337,6 @@ input::placeholder {
 @media (min-width: 700px) and (max-height: 720px) {
   .brand {
     top: 14px;
-  }
-  .brand svg {
-    height: 49px;
   }
   .words {
     padding-top: 92px;
@@ -416,10 +409,6 @@ input::placeholder {
 .brand {
   font: 600 22px/1.4 var(--sans);
   letter-spacing: 0.01em;
-}
-.brand i {
-  font-style: normal;
-  color: var(--gold);
 }
 .en,
 .lead,
