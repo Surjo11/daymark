@@ -54,6 +54,8 @@ input{width:100%;height:46px;padding:0 12px;background:#0b3a34;border:1px solid 
 .en,.lead,.hms b{font-weight:inherit}.note{font-family:var(--bn);font-style:normal}
 @media(min-width:700px){.brand{top:26px!important}}@media(max-width:699px){.brand{top:20px!important}}.note{font-style:italic}
 #dateForm label{font-size:18px}.go,#cancel{font-size:17px}.message{font-size:16px}
+/* Phones: the page grows with the words, so the kite and sun always stay below them. */
+@media(max-width:699px){.words{padding-top:88px;padding-bottom:395px}.big{font-size:clamp(92px,27vw,120px)}.en{white-space:pre-line;margin-top:6px;line-height:1.45}.hms{margin-top:12px}.note{margin-top:10px;line-height:1.5}#change{margin-top:4px}}
 </style>
 </head>
 <body>
@@ -121,8 +123,8 @@ const kite=`<path id="string" stroke="#fff4dc" stroke-width="1.1" opacity=".75" 
 const jumper=`<path d="M-13 0Q-2-8 10-1Q12 0 10 1Q-2 7-13 0Z" fill="#dfe9ea"/><path d="M-11 0L-20-6V6Z" fill="#b9cccd"/><path d="M-6-3Q2-7 8-2Q0-3-6-3Z" fill="#7fa3a0"/>`;
 let geo=null,run=null,frame=0,timer=0,size='';
 function draw(){
-  const W=$('page').clientWidth,H=window.innerHeight,m=W<700;let R=11;const rnd=()=>(R=R*16807%2147483647)/2147483647;
-  const u=m?.62:Math.max(.72,Math.min(W/1200,H/760,1.7)),T=$('page').clientHeight,hz=Math.round(m?T*.665:T*.66),sr=(m?122:142)*u,sx=W*(m?.43:.64),sy=hz-sr*(m?1.02:1.08);
+  const W=$('page').clientWidth,H=window.innerHeight,m=W<700,SCENE=395;let R=11;const rnd=()=>(R=R*16807%2147483647)/2147483647;
+  const u=m?.62:Math.max(.72,Math.min(W/1200,H/760,1.7)),T=$('page').clientHeight,wordsEnd=$('page').querySelector('.words').offsetHeight-SCENE,hz=Math.round(m?Math.max(T*.665,wordsEnd+185):T*.66),sr=(m?122:142)*u,sx=W*(m?.43:.64),sy=hz-sr*(m?1.02:1.08);
   const crown=(n,y,h,c)=>{let d=`M0 ${hz+3}V${y}`;const w=W/n;for(let i=0;i<n;i++)d+=`q${w/2} ${-h*(.5+rnd())*2} ${w} 0`;return `<path d="${d}V${hz+3}Z" fill="${c}"/>`};
   const stars=[...Array(m?26:60)].map(()=>`<circle cx="${rnd()*W|0}" cy="${rnd()*hz*.42|0}" r="${(.5+rnd()*.8).toFixed(1)}" fill="#fff4dc" opacity="${(.2+rnd()*.5).toFixed(2)}"/>`).join('');
   const glints=[...Array(m?11:14)].map((_,i)=>{const w=sr*1.9*(1-i/22)*(.55+.45*rnd());return `<rect class="glint" x="${sx-w/2+rnd()*20-10}" y="${hz+12*u+i*13*u}" width="${w}" height="${(3.5+i*.3)*u}" rx="2" fill="${i%3?'#ff6a55':'#ffc37a'}"/>`}).join('');
@@ -141,7 +143,7 @@ function draw(){
   <g id="far">${at(farX,hz-6*u,far,field)}</g>
   ${crown(m?14:34,hz-7*u,7*u,'#14523d')}
   <rect y="${hz-7*u}" width="${W}" height="${11*u}" fill="url(#paddy)"/>
-  ${at(farX+66*far,hz-1*u,far*.86,cow("cowA","#efe4cb","#c9b897"))}${at(farX+(m?158:172)*far,hz-1*u,far*.74,cow("cowB","#8a5835","#5f3a22"),-1)}
+  ${at(farX+(m?16:66)*far,hz-1*u,far*.86,cow("cowA","#efe4cb","#c9b897"))}${at(farX+(m?92:172)*far,hz-1*u,far*.74,cow("cowB","#8a5835","#5f3a22"),-1)}
   <rect y="${hz+3*u}" width="${W}" height="${T-hz}" fill="url(#water)"/>${glints}${ripples}
   @@SPLIT@@
   ${at(W-272*u,bank-4*u,u*.92,coconut('b'))}${at(W-28*u,bank-14*u,u*1.35,coconut(''),-1)}${at(W-222*u,bank-4*u,u*.8,banana('c'))}
@@ -230,7 +232,7 @@ function rowing(dt){
 
 /* The kite floats softly with the wind. */
 function flyKite(){
-  const [x0,y0]=geo.m?[44,-262]:[46,-250],far=Math.hypot(x0,y0),drift=noise(clock*.3,10)*.2+wind*.1+noise(clock*.85,14)*.035,ang=Math.atan2(x0,-y0)+drift,len=far*(.94+.055*noise(clock*.26,11)),x=len*Math.sin(ang),y=-len*Math.cos(ang),turn=16+drift*55+noise(clock*.7,12)*7;
+  const [x0,y0]=geo.m?[44,-192]:[46,-250],far=Math.hypot(x0,y0),drift=noise(clock*.3,10)*.2+wind*.1+noise(clock*.85,14)*.035,ang=Math.atan2(x0,-y0)+drift,len=far*(.94+.055*noise(clock*.26,11)),x=len*Math.sin(ang),y=-len*Math.cos(ang),turn=16+drift*55+noise(clock*.7,12)*7;
   set('string',{d:`M0 0Q${f1(x*.62-wind*8)} ${f1(y*.3)} ${f1(x)} ${f1(y+4)}`});set('kite',{transform:`translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${turn.toFixed(2)})`});
   set('kiteTail',{transform:`rotate(${(noise(clock*1.1,13)*18-turn*.3).toFixed(2)} 0 30)`});
 }
@@ -385,7 +387,7 @@ function update(){
   if(home!==arrived){arrived=home;if(size)paint(true)}
   $('hms').hidden=$('din').hidden=$('lead').hidden=home;$('big').classList.toggle('done',home);
   const date=target.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',...(target.getFullYear()!==now.getFullYear()&&{year:'numeric'})});
-  put('days',home?'বাড়ি ফিরে এসেছি':bn(days));put('en',home?'Welcome home':`${days} ${days===1?'day':'days'} until home, ${date}`);
+  put('days',home?'বাড়ি ফিরে এসেছি':bn(days));put('en',home?'Welcome home':`${days} ${days===1?'day':'days'} until home,\n${date}`);
   put('h',bn(pad(Math.floor(left%86400/3600))));put('m',bn(pad(Math.floor(left%3600/60))));put('s',bn(pad(left%60)));
 }
 function show(edit){
