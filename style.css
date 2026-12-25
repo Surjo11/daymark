@@ -183,6 +183,7 @@ input::placeholder {
   appearance: none;
   display: block;
   height: 44px;
+  line-height: 44px;
   margin: 0;
   padding: 0;
   border: 0;
@@ -191,11 +192,19 @@ input::placeholder {
   background: none;
   text-align: left;
 }
+/* The date text on iPhones: as tall as the field, so it sits in the middle. */
 .date input::-webkit-date-and-time-value {
+  height: 44px;
+  margin: 0;
+  line-height: 44px;
   text-align: left;
 }
 /* Only iPhones and iPads: a hint in the empty date field, like the grey text in the note field. */
 @supports (-webkit-touch-callout: none) {
+  .date input {
+    display: flex;
+    align-items: center;
+  }
   .date.empty::before {
     content: 'তারিখ বেছে নিন';
     position: absolute;
