@@ -128,6 +128,8 @@
     // The boat comes home and rests before the river bank (on phones: lower on the water), so it never covers the family.
     const far = m ? 0.5 * k : 0.78 * u,
       farX = m ? W * 0.2 : Math.max(W * 0.31, Math.min(64, Math.max(20, W * 0.05)) + 262 + 138 * far),
+      // The cows face each other with clear air between them. On narrow phones they stand further left, away from the white flowers.
+      cowX = m ? clamp((W - 389 * u - farX) / far - 133, -44, 16) : 66,
       bs = m ? 0.52 * k : 0.92 * u,
       boatY = hz + (m ? 150 * k : 104 * u),
       boatEnd = m ? W * 0.43 : W - 445 * u - 158 * bs;
@@ -155,7 +157,7 @@
   <g id="far">${at(farX, hz - 6 * u, far, field)}</g>
   ${crown(m ? 14 : 34, hz - 7 * u, 7 * u, '#14523d')}
   <rect y="${hz - 7 * u}" width="${W}" height="${11 * u}" fill="url(#paddy)"/>
-  ${at(farX + (m ? 16 : 66) * far, hz - 1 * u, far * 0.86, cow('cowA', '#efe4cb', '#c9b897'))}${at(farX + (m ? 92 : 172) * far, hz - 1 * u, far * 0.74, cow('cowB', '#8a5835', '#5f3a22'), -1)}
+  ${at(farX + cowX * far, hz - 1 * u, far * 0.86, cow('cowA', '#efe4cb', '#c9b897'))}${at(farX + (cowX + 106) * far, hz - 1 * u, far * 0.74, cow('cowB', '#8a5835', '#5f3a22'), -1)}
   <rect y="${hz + 3 * u}" width="${W}" height="${T - hz}" fill="url(#water)"/>${glints}${ripples}
   @@SPLIT@@
   ${at(W - 272 * u, bank - 4 * u, u * 0.92, coconut('b'))}${at(W - 28 * u, bank - 14 * u, u * 1.35, coconut(''), -1)}${at(W - 222 * u, bank - 4 * u, u * 0.8, banana('c'))}
@@ -1001,6 +1003,10 @@
     put('m', bn(pad(Math.floor((left % 3600) / 60))));
     put('s', bn(pad(left % 60)));
   }
+  // iPhones show nothing in an empty date field, so the style sheet adds a hint there.
+  function dateHint() {
+    $('targetInput').parentNode.classList.toggle('empty', !$('targetInput').value);
+  }
   function show(edit) {
     const has = !!target;
     $('count').hidden = !has || edit;
@@ -1013,10 +1019,13 @@
     $('message').textContent = '';
     if (has) {
       $('targetInput').value = iso(target);
+      dateHint();
       update();
     }
   }
   $('targetInput').min = iso(new Date());
+  $('targetInput').addEventListener('input', dateHint);
+  $('targetInput').addEventListener('change', dateHint);
   $('dateForm').addEventListener('submit', (e) => {
     e.preventDefault();
     const d = parse($('targetInput').value),

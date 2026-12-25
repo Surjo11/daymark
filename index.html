@@ -6,7 +6,7 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <meta name="description" content="Counting the days until I am home in Bangladesh.">
 <link rel="preload" href="fonts/tiro-bangla.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <div class="page" id="page">
@@ -25,13 +25,13 @@
     <button class="quiet" id="change" type="button">Change date or note</button>
   </section>
   <form id="dateForm" lang="bn" novalidate>
-    <label for="targetInput">যেদিন বাড়ি ফিরব</label><input type="date" id="targetInput"><p class="message" id="message" role="status"></p>
+    <label for="targetInput">যেদিন বাড়ি ফিরব</label><div class="date empty"><input type="date" id="targetInput"></div><p class="message" id="message" role="status"></p>
     <div class="field"><label for="homeNote">ছোট একটা নোট</label><input type="text" id="homeNote" maxlength="100" placeholder="এখন শুধু বাড়ি ফেরার অপেক্ষা" autocomplete="off"></div>
     <div class="actions"><button class="go" type="submit">Start counting</button><button class="quiet" id="cancel" type="button" hidden>Cancel</button></div>
   </form>
 </main>
 </div>
 <!-- Font and music credits: see README.md -->
-<script src="script.js?v=3"></script>
+<script src="script.js?v=4"></script>
 </body>
 </html>
