@@ -6,13 +6,19 @@ A red sun over a green river, a nouka with its majhi, a village house with the f
 
 ## Use it
 
-Open `index.html` in a browser. Pick your day home, and add a short note if you like. Press **Play sound** for the music.
+Open **[surjo11.github.io/daymark](https://surjo11.github.io/daymark/)** on a phone or computer.
+
+1. Pick the day you go home.
+2. Add a short note if you like, and press **Start counting**.
+3. Press **Play sound** for the music.
+
+To change something later, press **Change date or note**.
 
 The date and note are saved only in your own browser. Nothing is sent anywhere. Each browser or phone needs its own date.
 
-## Put it online
+## Run it yourself
 
-It is one file with no build step, so any static host works. Serve this folder as it is.
+It is one file with no build step. Download `index.html` and open it in a browser, or put this folder on any static host.
 
 ## Credits
 
