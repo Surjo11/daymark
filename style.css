@@ -108,6 +108,8 @@ input {
   margin: 0;
   font-size: 19px;
   font-weight: 600;
+  /* All numbers at the same height. */
+  font-variant-numeric: lining-nums;
 }
 .hms {
   margin: 8px 0 0;
